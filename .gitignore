@@ -5,6 +5,7 @@ __pycache__/
 # env
 .env
 .env.*
+!.env.example
 
 # storage (ignore contents, keep folders)
 storage/files/**
@@ -12,3 +13,13 @@ storage/images/**
 !storage/.gitkeep
 !storage/files/.gitkeep
 !storage/images/.gitkeep
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
