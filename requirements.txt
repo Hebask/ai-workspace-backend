@@ -100,7 +100,7 @@ python-multipart==0.0.34
     # via ai-workspace-backend
 pyyaml==6.0.4
     # via uvicorn
-redis==6.4.0
+redis==8.2.0
     # via ai-workspace-backend
 requests==2.34.2
     # via stripe
