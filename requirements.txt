@@ -64,7 +64,7 @@ motor==3.7.1
     # via ai-workspace-backend
 numpy==2.5.5
     # via ai-workspace-backend
-openai==1.109.1
+openai==3.60.0
     # via ai-workspace-backend
 opentelemetry-api==1.45.2
     # via fastapi
