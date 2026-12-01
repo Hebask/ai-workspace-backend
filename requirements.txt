@@ -88,7 +88,7 @@ pymongo==4.20.2
     # via
     #   ai-workspace-backend
     #   motor
-pypdf==6.21.4
+pypdf==7.2.0
     # via ai-workspace-backend
 python-dotenv==1.2.4
     # via
