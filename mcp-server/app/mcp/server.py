@@ -1,8 +1,9 @@
-﻿from __future__ import annotations
+from __future__ import annotations
+
+from typing import Any, Dict, List
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from typing import Any, Dict, List, Optional
 
 app = FastAPI(title="MCP Server (Minimal)", version="0.1.0")
 
@@ -11,6 +12,7 @@ app = FastAPI(title="MCP Server (Minimal)", version="0.1.0")
 # Tool registry
 # -----------------------
 Tool = Dict[str, Any]
+
 
 def tool_list() -> List[Tool]:
     return [

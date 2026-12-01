@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.env
+.env.*
+storage
+tests
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.coverage*
+dist
+build
+
+ui
+mcp-server

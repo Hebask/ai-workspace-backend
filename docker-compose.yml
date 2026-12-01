@@ -1,39 +1,55 @@
 services:
   api:
     build: .
-    container_name: ai-workspace-api
     env_file:
-      - .env
+      - path: .env
+        required: false
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Generate a local JWT_SECRET before running Compose}
+      MONGO_URI: mongodb://mongo:27017
+      REDIS_URL: redis://redis:6379/0
+      MCP_BASE_URL: http://mcp:9000
+      STORAGE_DIR: /app/storage
+      UVICORN_WS_MAX_SIZE: ${WS_MAX_MESSAGE_BYTES:-41943040}
     ports:
-      - "8000:8000"
-    depends_on:
-      - mongo
-      - redis
-      - mcp
+      - "127.0.0.1:${API_PORT:-8000}:8000"
     volumes:
-      - ./:/app
-      - ./storage:/app/storage
+      - workspace_storage:/app/storage
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mcp:
+        condition: service_healthy
 
   mongo:
-    image: mongo:7
-    container_name: ai-workspace-mongo
-    ports:
-      - "27017:27017"
+    image: mongo:8.0
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
   redis:
-    image: redis:7
-    container_name: ai-workspace-redis
-    ports:
-      - "6379:6379"
+    image: redis:7.4
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
   mcp:
     build:
       context: ./mcp-server
-    container_name: ai-workspace-mcp
-    ports:
-      - "9000:9000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:9000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
 volumes:
+  workspace_storage:
   mongo_data:
