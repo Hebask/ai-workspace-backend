@@ -29,7 +29,8 @@ YAML
 compose=(docker compose --project-name "$project" -f docker-compose.yml -f "$override")
 trap '"${compose[@]}" down --volumes >/dev/null 2>&1 || true; rm -f -- "$override"' EXIT
 MONGO_URI=mongodb://mongo:27017 docker compose -f docker-compose.atlas.yml config --quiet
-"${compose[@]}" up --build --detach --wait --wait-timeout 90
+# Use the direct Compose builder for this explicitly mounted host CA bundle.
+COMPOSE_BAKE=false "${compose[@]}" up --build --detach --wait --wait-timeout 90
 target="http://$("${compose[@]}" port api 8000)"
 
 python3 - "$target" <<'PY'
