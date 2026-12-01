@@ -24,7 +24,7 @@ dependencies = [
     "python-jose[cryptography]>=3.5,<4",
     "python-multipart>=0.0.22,<1",
     "redis>=5.2,<7",
-    "stripe>=11.1,<12",
+    "stripe>=11.1,<18",
     "uvicorn[standard]>=0.34,<1",
 ]
 

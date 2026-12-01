@@ -56,7 +56,7 @@ requires-dist = [
     { name = "python-jose", extras = ["cryptography"], specifier = ">=3.5,<4" },
     { name = "python-multipart", specifier = ">=0.0.22,<1" },
     { name = "redis", specifier = ">=5.2,<7" },
-    { name = "stripe", specifier = ">=11.1,<12" },
+    { name = "stripe", specifier = ">=11.1,<18" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.34,<1" },
 ]
 
@@ -1958,15 +1958,15 @@ wheels = [
 
 [[package]]
 name = "stripe"
-version = "11.6.1"
+version = "17.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bc/30/019f850dd0e775f2c0043394955215ae551d06cd772de88a3c3aaae0ece6/stripe-11.6.1.tar.gz", hash = "sha256:d169f0a1773ed255cf2e318239e1ca482c7ddef23a97dba84e653da769e9cbbb", size = 1276989, upload-time = "2026-10-26T23:53:29.355Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a8/ec/09fcf4d5a21aa23974470ab7a0f58e1011dec23effce4b6eaf3b103be1b3/stripe-17.1.0.tar.gz", hash = "sha256:767b8e0f350b2b00fae7f8fbe7e28d4c215aac23529c833f0e77ec20c5f3bb48", size = 1670474, upload-time = "2026-11-19T03:49:33.134Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/87/b3/8e1a73831b8b5c2cacda074b2517b85e097e12c6a5553aca11da2b4cafc7/stripe-11.6.1-py2.py3-none-any.whl", hash = "sha256:e5843512d0f1c93ac81744eb18723378a654929d37162a1bc48d4f2858dedb68", size = 1523614, upload-time = "2026-10-26T23:53:27.287Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/96/ee86b1748e0ff130474ac042cbeb683ea15ef210948a86bdbd5e73dbf8df/stripe-17.1.0-py3-none-any.whl", hash = "sha256:c8089bacd9f7d95b62e3f4c0fc6cb5dc719eb09b9d09c6ff330800d36bf8b6eb", size = 2690745, upload-time = "2026-11-19T03:49:30.546Z" },
 ]
 
 [[package]]
